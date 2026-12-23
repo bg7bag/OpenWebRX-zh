@@ -1,0 +1,69 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>OpenWebRX+ 設置</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../static/favicon.ico" />
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="../static/css/admin.css" />
+    <script src="../compiled/settings.js"></script>
+    <meta charset="utf-8">
+</head>
+<body>
+${header}
+<div class="container">
+    ${breadcrumb}
+    <div class="row">
+        <h1 class="col-12">書籤</h1>
+    </div>
+    <div class="row">
+        <div class="col-12">雙擊表格中的值即可編輯。</div>
+    </div>
+    <div class="row mt-3 bookmarks">
+        ${bookmarks}
+        <div class="buttons container">
+            <button type="button" class="btn btn-info bookmark-import">導入個人書籤…</button>
+            <button type="button" class="btn btn-primary bookmark-add">添加新書籤</button>
+        </div>
+    </div>
+    ${breadcrumb}
+</div>
+<div class="modal" id="deleteModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>請確認</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="關閉">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>確定要刪除此書籤嗎？</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary cancel" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-danger confirm">刪除</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="importModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>從個人書籤導入</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="關閉">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>請選擇要導入的書籤：</p>
+                <div class="bookmark-list"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary cancel" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary confirm">導入</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>

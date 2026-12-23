@@ -1,0 +1,62 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>OpenWebRX+ 设置</title>
+    <link rel="shortcut icon" type="image/x-icon" href="static/favicon.ico" />
+    <link rel="stylesheet" href="static/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="static/css/admin.css" />
+    <script src="compiled/settings.js"></script>
+    <meta charset="utf-8">
+</head>
+<body>
+${header}
+<div class="container">
+    <div class="row">
+        <h1 class="col-12">设置</h1>
+    </div>
+    <div class="row settings-grid">
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/general">通用设置</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/sdr">SDR 设备与配置方案</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/bookmarks">书签编辑器</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/decoding">解调与解码</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/backgrounddecoding">后台解码</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/reporting">信号发现与上报</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="settings/wifi">WiFi 设置</a>
+        </div>
+        <div class="col-4">
+            <a class="btn btn-secondary" href="features">功能报告</a>
+        </div>
+    </div>
+    <div class="row">
+        <h1 class="col-12">客户端</h1>
+    </div>
+    <div class="row">
+        <input class="form-control form-control-sm" id="broadcast-text" placeholder="要广播给所有客户端的消息" type="text" />
+    </div>
+    <div style="text-align:right;margin:10px 0 30px 0;">
+        <button type="button" class="btn btn-sm btn-danger" id="broadcast-send">发送</button>
+    </div>
+    <div class="row client-list">
+        ${clients}
+    </div>
+    <div class="row">
+        <h1 class="col-12">服务</h1>
+    </div>
+    <div class="row service-list">
+        ${services}
+    </div>
+</div>
+</body>
