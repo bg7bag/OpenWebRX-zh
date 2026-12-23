@@ -1,6 +1,6 @@
 # OpenWebRX-zh — OpenWebRX+ Chinese Translation
 
-OpenWebRX+ Chinese translation （中文汉化）: Simplified Chinese （简体中文） and Traditional Chinese （繁體中文） localization of [OpenWebRX+](https://github.com/luarvique/openwebrx) 1.2.134, a web SDR receiver. The full interface is translated — receiver, waterfall, settings, map, bookmarks and services, about 1,300 strings plus the country and region name table — so Chinese-speaking amateur radio operators can run their web SDR in Chinese. Tested on real hardware (Intel Celeron J1900 + Airspy R2, FM broadcast 87-108 MHz at 10 MS/s). Announcement: https://bg7bag.com/openwebrx-chinese-translation/
+OpenWebRX+ Chinese translation （中文汉化）: Simplified Chinese （简体中文） and Traditional Chinese （繁體中文漢化 / 正體中文） localization of [OpenWebRX+](https://github.com/luarvique/openwebrx) 1.2.134, a web SDR receiver. The full interface is translated — receiver, waterfall, settings, map, bookmarks and services, about 1,300 strings plus the country and region name table — so Chinese-speaking amateur radio operators can run their web SDR in Chinese. Tested on real hardware (Intel Celeron J1900 + Airspy R2, FM broadcast 87-108 MHz at 10 MS/s). Announcement: https://bg7bag.com/openwebrx-chinese-translation/
 
 OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original OpenWebRX. Original authorship and copyright are unchanged; license remains GNU AGPL-3.0 (see `LICENSE.txt`). Translation corrections are welcome as issues.
 
