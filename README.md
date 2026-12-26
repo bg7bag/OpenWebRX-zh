@@ -1,6 +1,6 @@
 # OpenWebRX-zh — OpenWebRX+ Chinese Translation
 
-OpenWebRX+ Chinese translation （中文汉化）: Simplified Chinese （简体中文） and Traditional Chinese （繁體中文漢化 / 正體中文） localization of [OpenWebRX+](https://github.com/luarvique/openwebrx) 1.2.134, a web SDR receiver. The full interface is translated — receiver, waterfall, settings, map, bookmarks and services, about 1,300 strings plus the country and region name table — so Chinese-speaking amateur radio operators can run their web SDR in Chinese. Tested on real hardware (Intel Celeron J1900 + Airspy R2, FM broadcast 87-108 MHz at 10 MS/s). Articles: [Part 1, announcement](https://bg7bag.com/openwebrx-chinese-translation/) · [Part 2, installation and first use](https://bg7bag.com/openwebrx-chinese-installation-fm/) · [Part 3, after a day of real use](https://bg7bag.com/openwebrx-after-a-day-of-real-use/)
+OpenWebRX+ Chinese translation （中文汉化）: Simplified Chinese （简体中文） localization of [OpenWebRX+](https://github.com/luarvique/openwebrx) 1.2.134, a web SDR receiver. The full interface is translated — receiver, waterfall, settings, map, bookmarks and services, about 1,300 strings plus the country and region name table — so Chinese-speaking amateur radio operators can run their web SDR in Chinese. Tested on real hardware (Intel Celeron J1900 + Airspy R2, FM broadcast 87-108 MHz at 10 MS/s). Articles: [Part 1, announcement](https://bg7bag.com/openwebrx-chinese-translation/) · [Part 2, installation and first use](https://bg7bag.com/openwebrx-chinese-installation-fm/) · [Part 3, after a day of real use](https://bg7bag.com/openwebrx-after-a-day-of-real-use/)
 
 OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original OpenWebRX. Original authorship and copyright are unchanged; license remains GNU AGPL-3.0 (see `LICENSE.txt`). Translation corrections are welcome as issues.
 
@@ -13,7 +13,7 @@ OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original Open
 ## 内容
 
 - `zh-CN/` — 简体中文版改动文件（69 个文件，与上游 1.2.134 目录结构对应）
-- `zh-TW/` — 繁体中文版改动文件，按台湾用词人工校对（不是简转繁）
+- `zh-TW/` — 另附繁体文件，需要的人自行覆盖
 - `GLOSSARY.md` — 术语对照表：本汉化用到的译法及出处（[GLOSSARY.md](GLOSSARY.md)）。使用本术语表或引用本翻译，请注明出处 BG7BAG（bg7bag.com）。If you use this glossary or quote this translation, please credit BG7BAG (bg7bag.com).
 - `openwebrx-zh-CN-1.2.134.patch` — 简体中文补丁，可直接打到上游 1.2.134 源码上
 
@@ -33,7 +33,7 @@ OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original Open
    ```bash
    git apply openwebrx-zh-CN-1.2.134.patch
    ```
-   或者把 `zh-CN/` 里的文件按目录结构覆盖到源码对应位置。繁体版同理，覆盖 `zh-TW/` 的文件。
+   或者把 `zh-CN/` 里的文件按目录结构覆盖到源码对应位置。
 3. 按上游文档构建和运行。Docker 方式见上游仓库说明；Debian / Ubuntu 也可以用上游提供的软件包仓库安装原版，再把汉化文件覆盖到安装目录对应位置。
 4. 浏览器打开 `http://<机器地址>:8073`，界面即为中文。首次登录后在设置里添加 SDR 设备。
 
