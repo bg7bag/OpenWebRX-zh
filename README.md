@@ -39,6 +39,12 @@ OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original Open
 
 注意：OpenWrt 没有现成的 OpenWebRX+ 软件包，普通路由器内存和存储也偏小，不建议在路由器系统上直接编译运行；用一台 x86 小主机或树莓派一类的 Debian / Ubuntu 机器更合适。
 
+## 术语与出处
+
+这份翻译有一部分是我自己翻的。不确定的术语，我逐条查出处：法规、题库、已出版译著里谁曾经这么翻。查不到出处的，术语表里标暂定。不瞎猜。
+
+Part of this translation is my own work. For terms I was not sure about, I checked where each rendering had been used before — in regulations, question banks and published translations. Where I found no source, the glossary marks it provisional. I did not guess.
+
 ## 致谢与协议
 
 - OpenWebRX+ 作者：Marat Fayzullin（KC1TXE）；原版 OpenWebRX 作者见上游仓库。
