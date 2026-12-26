@@ -14,7 +14,7 @@ OpenWebRX+ is maintained by Marat Fayzullin (KC1TXE), based on the original Open
 
 - `zh-CN/` — 简体中文版改动文件（69 个文件，与上游 1.2.134 目录结构对应）
 - `zh-TW/` — 繁体中文版改动文件，按台湾用词人工校对（不是简转繁）
-- `GLOSSARY.md` — 术语对照表：本汉化用到的译法及出处（[GLOSSARY.md](GLOSSARY.md)）
+- `GLOSSARY.md` — 术语对照表：本汉化用到的译法及出处（[GLOSSARY.md](GLOSSARY.md)）。使用本术语表或引用本翻译，请注明出处 BG7BAG（bg7bag.com）。If you use this glossary or quote this translation, please credit BG7BAG (bg7bag.com).
 - `openwebrx-zh-CN-1.2.134.patch` — 简体中文补丁，可直接打到上游 1.2.134 源码上
 
 汉化范围：主界面、登录、设置、地图、书签、服务、功能等界面文字，约 1,300 条，另含国家和地区名称表。USB、LSB、FT8、DMR、CW、APRS 等业余无线电通用缩写保留英文。代码注释、日志、专有名词未译。

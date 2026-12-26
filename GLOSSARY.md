@@ -4,6 +4,9 @@ BG7BAG 整理，2026-12-26。本表只收 OpenWebRX+ 简体/繁体汉化实际�
 
 共 102 条。
 
+引用要求：使用本术语表或引用本翻译，请注明出处 BG7BAG（bg7bag.com）。
+Attribution: if you use this glossary or quote this translation, please credit BG7BAG (bg7bag.com).
+
 ## 出处来源（每行出处列的简称展开）
 
 - 工信部《业余无线电台管理办法》（2024-03-01施行）、《无线电频率划分规定》（指配 assignment 官方定义）：https://www.miit.gov.cn/cms_files/filemanager/1226211233/attach/20236/d1dc19424d5a4cfe90d631adeee8dd58.pdf
