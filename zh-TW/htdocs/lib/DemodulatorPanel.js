@@ -77,7 +77,7 @@ DemodulatorPanel.prototype.render = function() {
 
     html.push($(
         '<div class="openwebrx-panel-line openwebrx-panel-flex-line">' +
-            '<div class="openwebrx-button openwebrx-demodulator-button openwebrx-button-dig">數字</div>' +
+            '<div class="openwebrx-button openwebrx-demodulator-button openwebrx-button-dig">數位</div>' +
             '<select class="openwebrx-secondary-demod-listbox">' +
                 '<option value="none"></option>' +
                 digiModes.map(function(m){

@@ -199,7 +199,7 @@
                                 <div>
                                     作者：<a href="http://fms.komkon.org/" target="_blank">Marat Fayzullin</a> |
                                     <a href="https://fms.komkon.org/OWRX" target="_blank">OpenWebRX+ 文檔</a> 和
-                                    <a href="https://groups.io/g/openwebrx" target="_blank">技術支持</a>
+                                    <a href="https://groups.io/g/openwebrx" target="_blank">技術支援</a>
                                 </div>
                                 <div>繁體中文漢化：BG7BAG</div>
                                 <hr />
@@ -210,7 +210,7 @@
                             <div class="input-group" style="display: flex; justify-content: space-between;">
                                 <input id="openwebrx-chat-name" style="width:15%; margin-right: 0.2rem" placeholder="暱稱" />
                                 <input id="openwebrx-chat-message" style="width:99%; margin-right: 0.2rem" placeholder="消息" onkeydown="Chat.keyPress(event);" />
-                                <div class="openwebrx-button" onclick="Chat.send();">發送</div>
+                                <div class="openwebrx-button" onclick="Chat.send();">傳送</div>
                             </div>
                         </div>
                     </div>
@@ -233,7 +233,7 @@
                             <div class="webrx-actual-freq"></div>
                             <div class="webrx-mouse-freq"></div>
                         </div>
-                        <div class="openwebrx-button openwebrx-square-button openwebrx-bookmark-button" style="display:none;" title="添加書籤…">
+                        <div class="openwebrx-button openwebrx-square-button openwebrx-bookmark-button" style="display:none;" title="新增書籤…">
                             <svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#bookmark"></use></svg>
                         </div>
                     </div>
@@ -279,7 +279,7 @@
                             </select>
                         </div>
                         <div class="openwebrx-panel-line">
-                            <div title="自動設置靜噪電平（右鍵啟用掃描）" class="openwebrx-squelch-auto openwebrx-button openwebrx-slider-button">
+                            <div title="自動設定靜噪電平（右鍵啟用掃描）" class="openwebrx-squelch-auto openwebrx-button openwebrx-slider-button">
                                 <svg class="squelch" viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#squelch"></use></svg>
                                 <svg class="scanner" viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#scanner-running"></use></svg>
                             </div>
@@ -295,20 +295,20 @@
                                 <svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#noise-reduce"></use></svg>
                             </div>
                             <input title="降噪等級" disabled id="openwebrx-panel-nr" class="openwebrx-panel-slider" type="range" min="-20" max="20" value="0" step="1" onchange="UI.setNR(this.value)" oninput="UI.setNR(this.value)">
-                            <div title="將瀑布圖色彩恢復為默認" id="openwebrx-waterfall-colors-default" class="openwebrx-button openwebrx-slider-button" onclick="Waterfall.setDefaultRange();">
+                            <div title="將瀑布圖色彩還原為預設" id="openwebrx-waterfall-colors-default" class="openwebrx-button openwebrx-slider-button" onclick="Waterfall.setDefaultRange();">
                                 <svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#waterfall-default"></use></svg>
                             </div>
                             <input title="瀑布圖最高電平" id="openwebrx-waterfall-color-max" class="openwebrx-panel-slider" type="range" min="-200" max="100" value="50" step="1" onchange="Waterfall.updateColors(1);">
                         </div>
                     </div>
-                    <div id="openwebrx-section-settings" class="openwebrx-section-divider" onclick="UI.toggleSection(this);">&blacktriangle;&nbsp;設置</div>
+                    <div id="openwebrx-section-settings" class="openwebrx-section-divider" onclick="UI.toggleSection(this);">&blacktriangle;&nbsp;設定</div>
                     <div class="openwebrx-section">
                         <div class="openwebrx-panel-line">
-                            <div title="重置主題" class="openwebrx-button openwebrx-slider-button" onclick="UI.setTheme('default');">
+                            <div title="重設主題" class="openwebrx-button openwebrx-slider-button" onclick="UI.setTheme('default');">
                                 <svg viewBox="56 -900 835 835" style="overflow: visible"><use xlink:href="static/gfx/svg-defs.svg#theme-chooser"></use></svg>
                             </div>
                             <select title="主題" id="openwebrx-themes-listbox" class="openwebrx-panel-listbox" onchange="UI.setTheme(this.value);">
-                                <option value="">默認</option>
+                                <option value="">預設</option>
                                 <option value="default">灰色</option>
                                 <option value="brown">棕色</option>
                                 <option value="red">紅色</option>
@@ -326,11 +326,11 @@
                             <input title="不透明度" id="openwebrx-opacity-slider" class="openwebrx-panel-slider" type="range" min="10" max="100" value="100" step="1" oninput="UI.setOpacity(this.value);">
                         </div>
                         <div class="openwebrx-panel-line">
-                            <div title="重置瀑布圖主題" class="openwebrx-button openwebrx-slider-button" onclick="UI.setWfTheme('default');">
+                            <div title="重設瀑布圖主題" class="openwebrx-button openwebrx-slider-button" onclick="UI.setWfTheme('default');">
                                 <svg viewBox="56 -900 835 835" style="overflow: visible"><use xlink:href="static/gfx/svg-defs.svg#wf-theme-chooser"></use></svg>
                             </div>
                             <select title="瀑布圖主題" id="openwebrx-wf-themes-listbox" class="openwebrx-panel-listbox" onchange="UI.setWfTheme(this.value);">
-                                <option value="default">默認</option>
+                                <option value="default">預設</option>
                                 <option value="turbo">Turbo</option>
                                 <option value="ha7ilm">舊版</option>
                                 <option value="teejeez">Teejeez</option>
@@ -372,7 +372,7 @@
                             <div class="openwebrx-button openwebrx-square-button openwebrx-zoom-button" onclick="zoomInTotal();"  title="放大到最大"><svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#zoom-in-total"></use></svg></div>
                             <div class="openwebrx-button openwebrx-square-button openwebrx-zoom-button" onclick="zoomOutTotal();" title="縮小到最小"><svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#zoom-out-total"></use></svg></div>
                             <div class="openwebrx-button openwebrx-square-button openwebrx-zoom-button" onclick="UI.toggleSpectrum();" title="切換頻譜顯示"><svg viewBox="0 0 80 80"><use xlink:href="static/gfx/svg-defs.svg#spectrum"></use></svg></div>
-                            <div class="openwebrx-button openwebrx-square-button openwebrx-record-button" onclick="UI.toggleRecording();" title="錄製音頻">REC</div>
+                            <div class="openwebrx-button openwebrx-square-button openwebrx-record-button" onclick="UI.toggleRecording();" title="錄製音訊">REC</div>
                         </div>
                         <div class="openwebrx-panel-line">
                             <div id="openwebrx-smeter">
@@ -388,7 +388,7 @@
         <div id="openwebrx-error-overlay" class="openwebrx-overlay" style="display:none;">
             <div class="overlay-content">
                 <div>該接收機目前因技術問題不可用。</div>
-                <div>錯誤信息：</div>
+                <div>錯誤資訊：</div>
                 <div class="errormessage"></div>
             </div>
         </div>
@@ -438,7 +438,7 @@
             </div>
             <div class="buttons">
                 <div class="openwebrx-button" data-action="cancel">取消</div>
-                <div class="openwebrx-button" data-action="submit">保存</div>
+                <div class="openwebrx-button" data-action="submit">儲存</div>
             </div>
             <input type="submit" style="display:none;">
         </form>
@@ -446,7 +446,7 @@
     <div id="openwebrx-dialog-search-bookmarks" class="openwebrx-dialog" style="display:none;">
         <form>
             <div class="form-field">
-                <h2>搜索書籤</h2>
+                <h2>搜尋書籤</h2>
             </div>
             <div class="form-field">
                 <input type="text" id="search-text" name="search-text" required="required">
@@ -455,7 +455,7 @@
             </div>
             <div class="buttons">
                 <div class="openwebrx-button" data-action="cancel">關閉</div>
-                <div class="openwebrx-button" data-action="submit">搜索</div>
+                <div class="openwebrx-button" data-action="submit">搜尋</div>
             </div>
             <input type="submit" style="display:none;">
         </form>

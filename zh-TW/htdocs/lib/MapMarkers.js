@@ -108,7 +108,7 @@ MarkerManager.prototype.addType = function(type) {
             '<li class="square' + (enabled? '':' disabled') +
             '" data-selector="' + type + '">' +
             '<span class="feature" style="color:' + color + ';">' +
-            symbol + '</span>' + ({'Stations':'電臺','Repeaters':'中繼臺','SONDE':'探空儀'}[type] || type) + '</li>'
+            symbol + '</span>' + ({'Stations':'電台','Repeaters':'中繼台','SONDE':'探空儀'}[type] || type) + '</li>'
         );
     }
 };
@@ -275,7 +275,7 @@ FeatureMarker.prototype.getInfoHTML = function(name, receiverMarker = null) {
     }
 
     if (this.device) {
-        detailsString += Utils.makeListItem('設備', this.device.manufacturer?
+        detailsString += Utils.makeListItem('裝置', this.device.manufacturer?
             this.device.manufacturer + ' ' + this.device.device : this.device
         );
     }
@@ -323,7 +323,7 @@ FeatureMarker.prototype.getInfoHTML = function(name, receiverMarker = null) {
     }
 
     if (this.maxusers) {
-        detailsString += Utils.makeListItem('最大用戶數', this.maxusers);
+        detailsString += Utils.makeListItem('最大使用者數', this.maxusers);
     }
 
     if (this.mmode) {
@@ -582,7 +582,7 @@ AprsMarker.prototype.getInfoHTML = function(name, receiverMarker = null) {
     }
 
     if (this.device) {
-        detailsString += Utils.makeListItem('設備', this.device.manufacturer?
+        detailsString += Utils.makeListItem('裝置', this.device.manufacturer?
             this.device.manufacturer + ' ' + this.device.device : this.device
         );
     }
@@ -649,7 +649,7 @@ AprsMarker.prototype.getInfoHTML = function(name, receiverMarker = null) {
         detailsString += Utils.makeListItem('運行時間', this.uptime + ' s');
     }
     if (this.channelUse) {
-        detailsString += Utils.makeListItem('信道佔用', this.channelUse.toFixed(1) + ' %');
+        detailsString += Utils.makeListItem('頻道佔用', this.channelUse.toFixed(1) + ' %');
     }
     if (this.airtimeUse) {
         detailsString += Utils.makeListItem('空中時間佔用', this.airtimeUse.toFixed(1) + ' %');

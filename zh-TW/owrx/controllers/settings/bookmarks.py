@@ -25,7 +25,7 @@ class BookmarksController(AuthorizationMixin, BreadcrumbMixin, WebpageController
         bookmarks = Bookmarks.getSharedInstance().getEditableBookmarks()
         emptyText = """
             <tr class="emptytext"><td colspan="7">
-                存儲中沒有書籤。您可以使用下方按鈕添加新書籤。
+                存儲中沒有書籤。您可以使用下方按鈕新增新書籤。
             </td></tr>
         """
 

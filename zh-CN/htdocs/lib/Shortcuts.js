@@ -139,7 +139,7 @@ Shortcuts.init = function(target) {
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">选择配置</div>
+        <div class="ks-item-txt">选择配置方案</div>
         <div class="ks-item-kbd">${this.keycap('P')}</div>
       </div>
       <div class="ks-item">
@@ -157,7 +157,7 @@ Shortcuts.init = function(target) {
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">切换当前配置的相邻频段</div>
+        <div class="ks-item-txt">切换当前配置方案的相邻波段</div>
         <div class="ks-item-kbd">${this.keycap('PageUp')}|${this.keycap('PageDown')}</div>
       </div>
     </div>

@@ -48,7 +48,7 @@ class SessionStorage(object):
     def prolongSession(self, key):
         data = self.getSession(key)
         if data is None:
-            raise KeyError('會話密鑰無效')
+            raise KeyError('會話金鑰無效')
         self.updateSession(key, data)
 
     def dropSession(self, key):
@@ -61,11 +61,11 @@ class SessionController(WebpageController):
         if self.request.isLocal() or Config.get()["allow_remote_config"]:
             self.serve_template("login.html", **self.template_variables())
         else:
-            self.send_response('禁止訪問', code=403)
+            self.send_response('禁止存取', code=403)
 
     def processLoginAction(self):
         if not self.request.isLocal() and not Config.get()["allow_remote_config"]:
-            self.send_response('禁止訪問', code=403)
+            self.send_response('禁止存取', code=403)
             return
 
         data = parse_qs(self.get_body().decode("utf-8"))
@@ -95,7 +95,7 @@ class SessionController(WebpageController):
 
     def logoutAction(self):
         if not self.request.isLocal() and not Config.get()["allow_remote_config"]:
-            self.send_response('禁止訪問', code=403)
+            self.send_response('禁止存取', code=403)
             return
         # invalidate the session on the server side
         if "owrx-session" in self.request.cookies:

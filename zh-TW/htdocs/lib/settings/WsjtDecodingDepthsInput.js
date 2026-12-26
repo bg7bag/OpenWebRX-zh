@@ -45,7 +45,7 @@ $.fn.wsjtDecodingDepthsInput = function() {
         };
 
         $table.on('change', updateValue);
-        var $addButton = $('<button type="button" class="btn btn-sm btn-primary">添加…</button>');
+        var $addButton = $('<button type="button" class="btn btn-sm btn-primary">新增…</button>');
 
         $addButton.on('click', function() {
             var row = new WsjtDecodingDepthRow(inputs)

@@ -16,8 +16,8 @@ Shortcuts.init = function(target) {
     this.overlay.appendTo(target);
 
     this.overlay.html(`
-    <div class="ks-title">鍵盤快捷鍵</div>
-    <div class="ks-subtitle">按以下鍵隱藏此幫助面板： ${this.keycap('?')}</div>
+    <div class="ks-title">鍵盤快速鍵</div>
+    <div class="ks-subtitle">按以下鍵隱藏此說明面板： ${this.keycap('?')}</div>
     <div class="ks-separator"></div>
     <div class="ks-content">
 
@@ -43,7 +43,7 @@ Shortcuts.init = function(target) {
         <div class="ks-item-kbd">${this.keycap('Control')}+${this.keycap('ArrowUp')}|${this.keycap('ArrowDown')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">更改調諧步進</div>
+        <div class="ks-item-txt">變更調諧步進</div>
         <div class="ks-item-kbd">${this.keycap('Control')}+${this.keycap('ArrowLeft')}|${this.keycap('ArrowRight')}</div>
       </div>
 
@@ -74,24 +74,24 @@ Shortcuts.init = function(target) {
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">自動設置一次顏色</div>
+        <div class="ks-item-txt">自動設定一次色彩</div>
         <div class="ks-item-kbd">${this.keycap('Z')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">自動設置顏色</div>
+        <div class="ks-item-txt">自動設定色彩</div>
         <div class="ks-item-kbd">${this.keycap('X')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">恢復默認顏色</div>
+        <div class="ks-item-txt">還原預設色彩</div>
         <div class="ks-item-kbd">${this.keycap('C')}</div>
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">自動設置靜噪</div>
+        <div class="ks-item-txt">自動設定靜噪</div>
         <div class="ks-item-kbd">${this.keycap('A')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">更改靜噪電平</div>
+        <div class="ks-item-txt">變更靜噪電平</div>
         <div class="ks-item-kbd">${this.keycap('{')}|${this.keycap('}')}</div>
       </div>
       <div class="ks-item">
@@ -126,20 +126,20 @@ Shortcuts.init = function(target) {
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">打開地圖</div>
+        <div class="ks-item-txt">開啟地圖</div>
         <div class="ks-item-kbd">${this.keycap('M')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">打開文件瀏覽器</div>
+        <div class="ks-item-txt">開啟檔案瀏覽器</div>
         <div class="ks-item-kbd">${this.keycap('F')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">打開文檔</div>
+        <div class="ks-item-txt">開啟文檔</div>
         <div class="ks-item-kbd">${this.keycap('H')}</div>
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">選擇配置</div>
+        <div class="ks-item-txt">選擇設定檔</div>
         <div class="ks-item-kbd">${this.keycap('P')}</div>
       </div>
       <div class="ks-item">
@@ -147,17 +147,17 @@ Shortcuts.init = function(target) {
         <div class="ks-item-kbd">${this.keycap('T')}</div>
       </div>
       <div class="ks-item">
-        <div class="ks-item-txt">搜索書籤</div>
+        <div class="ks-item-txt">搜尋書籤</div>
         <div class="ks-item-kbd">${this.keycap('Y')}</div>
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">清除帶通設置</div>
+        <div class="ks-item-txt">清除帶通設定</div>
         <div class="ks-item-kbd">${this.keycap('|')}</div>
       </div>
 
       <div class="ks-item">
-        <div class="ks-item-txt">切換當前配置的相鄰頻段</div>
+        <div class="ks-item-txt">切換目前設定檔的相鄰頻段</div>
         <div class="ks-item-kbd">${this.keycap('PageUp')}|${this.keycap('PageDown')}</div>
       </div>
     </div>

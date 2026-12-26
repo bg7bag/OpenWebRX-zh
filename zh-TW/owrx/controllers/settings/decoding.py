@@ -24,46 +24,46 @@ class DecodingSettingsController(SettingsFormController):
                 NumberInput(
                     "squelch_auto_margin",
                     '自動靜噪門限',
-                    infotext='使用自動靜噪時加到當前信號電平上的偏移量',
+                    infotext='使用自動靜噪時加到目前訊號電平上的偏移量',
                     append="dB",
                 ),
                 NumberInput(
                     "digimodes_fft_size",
                     '二級 FFT 大小',
-                    infotext='數字模式下二級瀑布圖的解析度',
+                    infotext='數位模式下二級瀑布圖的解析度',
                     append='頻點'
                 ),
                 AgcInput(
                     "ssb_agc_profile",
-                    'SSB AGC 配置方案',
-                    infotext='用於 LSB、USB 和 CW 模擬模式的 AGC 配置方案',
+                    'SSB AGC 設定檔',
+                    infotext='用於 LSB、USB 和 CW 模擬模式的 AGC 設定檔',
                 ),
                 AgcInput(
                     "am_agc_profile",
-                    'AM AGC 配置方案',
-                    infotext='用於 AM 和 SAM 模擬模式的 AGC 配置方案',
+                    'AM AGC 設定檔',
+                    infotext='用於 AM 和 SAM 模擬模式的 AGC 設定檔',
                 ),
                 AgcInput(
                     "nfm_agc_profile",
-                    'NFM AGC 配置方案',
-                    infotext='用於 NFM 模擬模式的 AGC 配置方案',
+                    'NFM AGC 設定檔',
+                    infotext='用於 NFM 模擬模式的 AGC 設定檔',
                 ),
                 DropdownInput(
                     "dab_output_rate",
-                    'DAB 音頻採樣率',
+                    'DAB 音訊取樣率',
                     DabOutputRateValues,
-                    infotext='您當地的 DAB 電臺可能使用不同的音頻採樣率',
+                    infotext='您當地的 DAB 電台可能使用不同的音訊取樣率',
                 ),
                 DropdownInput(
                     "wfm_deemphasis_tau",
-                    'WFM（調頻廣播）去加重 Tau 設置',
+                    'WFM（調頻廣播）去加重 Tau 設定',
                     WfmTauValues,
                     infotext='請參閱 <a href="https://en.wikipedia.org/wiki/FM_broadcasting#Pre-emphasis_and_de-emphasis"'
                     + ' target="_blank">這篇維基百科文章</a>。',
                 ),
                 CheckboxInput(
                     "wfm_rds_rbds",
-                    '解碼 WFM 廣播中美國專用的 RBDS 信息',
+                    '解碼 WFM 廣播中美國專用的 RBDS 資訊',
                 ),
                 CheckboxInput(
                     "cw_showcw",
@@ -75,7 +75,7 @@ class DecodingSettingsController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "ism_report_levels",
-                    '上報 ISM 信號電平（RSSI/SNR）',
+                    '上報 ISM 訊號電平（RSSI/SNR）',
                 ),
                 CheckboxInput(
                     "sstv_prefer_scottie_dx",
@@ -83,11 +83,11 @@ class DecodingSettingsController(SettingsFormController):
                 ),
             ),
             Section(
-                '數字語音',
+                '數位語音',
                 TextInput(
                     "digital_voice_codecserver",
-                    'codecserver 地址',
-                    infotext='遠程 codecserver 實例的地址（名稱[:埠]）。留空則使用本地'
+                    'codecserver 位址',
+                    infotext='遠端 codecserver 執行個體的位址（名稱[:埠]）。留空則使用本機'
                     + " codecserver",
                     converter=OptionalConverter(),
                 ),
@@ -103,7 +103,7 @@ class DecodingSettingsController(SettingsFormController):
                 ),
             ),
             Section(
-                '後臺音頻錄製',
+                '後臺音訊錄製',
                 NumberInput(
                     "rec_squelch",
                     '錄製靜噪電平',
@@ -115,12 +115,12 @@ class DecodingSettingsController(SettingsFormController):
                     "rec_hang_time",
                     '錄製靜噪保持時間',
                     validator=RangeValidator(0, 15000),
-                    infotext='信號消失後繼續錄製的時間',
+                    infotext='訊號消失後繼續錄製的時間',
                     append="ms",
                 ),
                 CheckboxInput(
                     "rec_produce_silence",
-                    '無信號時錄製靜音',
+                    '無訊號時錄製靜音',
                 ),
             ),
             Section(
@@ -128,7 +128,7 @@ class DecodingSettingsController(SettingsFormController):
                 TextInput(
                     "speech_url",
                     'Whisper 轉寫伺服器',
-                    infotext='用於發送音頻以轉寫為文字的伺服器 URL',
+                    infotext='用於傳送音訊以轉寫為文字的伺服器 URL',
                     validator=UrlValidator(),
                 ),
                 NumberInput(
@@ -142,7 +142,7 @@ class DecodingSettingsController(SettingsFormController):
                     "speech_hang_time",
                     '轉寫靜噪保持時間',
                     validator=RangeValidator(0, 15000),
-                    infotext='信號消失後繼續轉寫的時間',
+                    infotext='訊號消失後繼續轉寫的時間',
                     append="ms",
                 ),
             ),
@@ -168,7 +168,7 @@ class DecodingSettingsController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "vdl2_ignore_acks",
-                    '過濾 VDL2 確認消息',
+                    '篩選 VDL2 確認消息',
                 ),
                 NumberInput(
                     "acars_ttl",
@@ -178,26 +178,26 @@ class DecodingSettingsController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "acars_ignore_acks",
-                    '過濾 ACARS 確認消息',
+                    '篩選 ACARS 確認消息',
                 ),
             ),
             Section(
                 'LoRa 消息',
                 LoraBandwidthInput(
                     "lorawan_bw",
-                    'LoRa WAN 帶寬',
+                    'LoRa WAN 頻寬',
                 ),
                 LoraBandwidthInput(
                     "meshtastic_bw",
-                    'Meshtastic 帶寬',
+                    'Meshtastic 頻寬',
                 ),
                 LoraBandwidthInput(
                     "meshcore_bw",
-                    'MeshCore 帶寬',
+                    'MeshCore 頻寬',
                 ),
                 LoraBandwidthInput(
                     "meshcom_bw",
-                    'MeshCom 帶寬',
+                    'MeshCom 頻寬',
                 ),
             ),
             Section(
@@ -215,7 +215,7 @@ class DecodingSettingsController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "paging_filter",
-                    '過濾空的、純數字的或無法讀取的尋呼機消息',
+                    '篩選空的、純數位的或無法讀取的尋呼機消息',
                 ),
             ),
             Section(
@@ -238,63 +238,63 @@ class DecodingSettingsController(SettingsFormController):
                     validator=RangeValidator(500, 10000),
                     append='行',
                 ),
-                CheckboxInput("fax_postprocess", '對接收的圖像進行後處理以降低噪聲'),
-                CheckboxInput("fax_color", '接收彩色圖像'),
+                CheckboxInput("fax_postprocess", '對接收的影像進行後處理以降低雜訊'),
+                CheckboxInput("fax_color", '接收彩色影像'),
                 CheckboxInput("fax_am", '使用調幅'),
             ),
             Section(
-                '圖像壓縮',
-                CheckboxInput("image_compress", '壓縮最終圖像以節省空間。'),
+                '影像壓縮',
+                CheckboxInput("image_compress", '壓縮最終影像以節省空間。'),
                 DropdownInput(
                     "image_compress_level",
                     'PNG 壓縮級別',
                     options=[
-                        Option("0", '(0) 無壓縮 - 處理最快，文件最大。'),
-                        Option("1", '(1) 最小壓縮 - 非常快，文件略小。'),
+                        Option("0", '(0) 無壓縮 - 處理最快，檔案最大。'),
+                        Option("1", '(1) 最小壓縮 - 非常快，檔案略小。'),
                         Option("2", '(2) 低壓縮 - 快，體積有所減小。'),
                         Option("3", '(3) 適度壓縮 - 速度與體積平衡較好。'),
-                        Option("4", '(4) 中等壓縮 - 開始明顯減小文件體積。'),
-                        Option("5", '(5) 均衡壓縮 - 文件體積與性能合理。'),
-                        Option("6", '(6) 良好壓縮 - 比默認慢，文件體積更好。'),
-                        Option("7", '(7) 高壓縮 - 文件小得多，編碼較慢。'),
-                        Option("8", '(8) 極高壓縮 - 慢，文件減小效果極佳。'),
-                        Option("9", '(9) 最大壓縮 - 文件最小，處理最慢。')
+                        Option("4", '(4) 中等壓縮 - 開始明顯減小檔案體積。'),
+                        Option("5", '(5) 均衡壓縮 - 檔案體積與性能合理。'),
+                        Option("6", '(6) 良好壓縮 - 比預設慢，檔案體積更好。'),
+                        Option("7", '(7) 高壓縮 - 檔案小得多，編碼較慢。'),
+                        Option("8", '(8) 極高壓縮 - 慢，檔案減小效果極佳。'),
+                        Option("9", '(9) 最大壓縮 - 檔案最小，處理最慢。')
                     ]
                 ),
                 DropdownInput(
                     "image_compress_filter",
                     'PNG 壓縮濾波器',
                     options=[
-                        Option("0", '(0) 無 - 不濾波，最適合低熵圖像。'),
+                        Option("0", '(0) 無 - 不濾波，最適合低熵影像。'),
                         Option("1", '(1) Sub - 基於與左側像素的差值濾波。'),
                         Option("2", '(2) Up - 基於與上方像素的差值濾波。'),
                         Option("3", '(3) Average - 左側與上方像素的平均值，通用性好。'),
                         Option("4", '(4) Paeth - 用周圍像素的線性函數預測。'),
-                        Option("5", '(5) Adaptive - 自動為每行選擇最佳濾波器（許多工具的默認設置）。')
+                        Option("5", '(5) Adaptive - 自動為每行選擇最佳濾波器（許多工具的預設設定）。')
                     ]
                 ),
-                CheckboxInput("image_quantize", '量化最終 PNG 圖像以節省空間。'),
+                CheckboxInput("image_quantize", '量化最終 PNG 影像以節省空間。'),
                 DropdownInput(
                     "image_quantize_colors",
-                    '調色板顏色數',
+                    '調色板色彩數',
                     options=[
-                        Option("256", '(256) 高保真 - 損失最小，文件大，最能保留細節。'),
-                        Option("128", '(128) 質量好 - 接近原圖，文件體積適中。'),
+                        Option("256", '(256) 高保真 - 損失最小，檔案大，最能保留細節。'),
+                        Option("128", '(128) 品質好 - 接近原圖，檔案體積適中。'),
                         Option("64",  '(64) 均衡 - 視覺上與原圖相似，體積明顯減小。'),
-                        Option("32",  '(32) 緊湊 - 漸變有所損失，質量仍不錯。'),
-                        Option("16",  '(16) 少色 - 偽影明顯，文件大幅減小。'),
-                        Option("8",   '(8) 極少 - 色調分離效果，文件非常小。'),
+                        Option("32",  '(32) 緊湊 - 漸變有所損失，品質仍不錯。'),
+                        Option("16",  '(16) 少色 - 偽影明顯，檔案大幅減小。'),
+                        Option("8",   '(8) 極少 - 色調分離效果，檔案非常小。'),
                         Option("4",   '(4) 風格化 - 極端量化，可見偽影明顯。')
                     ]
                 )
             ),
             Section(
                 'WSJT 解碼器',
-                NumberInput("decoding_queue_workers", '解碼工作進程數'),
+                NumberInput("decoding_queue_workers", '解碼工作行程數'),
                 NumberInput("decoding_queue_length", '解碼任務隊列的最大長度'),
                 NumberInput(
                     "wsjt_decoding_depth",
-                    'WSJT 默認解碼深度',
+                    'WSJT 預設解碼深度',
                     infotext='解碼深度越高，結果越多，但也會佔用更多 CPU',
                 ),
                 WsjtDecodingDepthsInput(

@@ -17,18 +17,18 @@ class ReportingController(SettingsFormController):
     def getSections(self):
         return [
             Section(
-                'APRS-IS 設置',
+                'APRS-IS 設定',
                 CheckboxInput(
                     "aprs_igate_enabled",
-                    '啟用向 APRS-IS 發送 APRS 數據',
+                    '啟用向 APRS-IS 傳送 APRS 資料',
                 ),
                 TextInput(
                     "aprs_callsign",
                     'APRS 呼號',
-                    infotext='此呼號將用於向 APRS-IS 網絡發送數據',
+                    infotext='此呼號將用於向 APRS-IS 網路傳送資料',
                 ),
                 TextInput("aprs_igate_server", 'APRS-IS 伺服器'),
-                PasswordInput("aprs_igate_password", 'APRS-IS 網絡密碼'),
+                PasswordInput("aprs_igate_password", 'APRS-IS 網路密碼'),
                 CheckboxInput(
                     "aprs_igate_legacy",
                     '使用 Direwolf 進行 APRS-IS 上報',
@@ -36,8 +36,8 @@ class ReportingController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "aprs_igate_beacon",
-                    '將接收機位置發送到 APRS-IS 網絡',
-                    infotext='啟用信標前，請確認接收機位置設置正確',
+                    '將接收機位置傳送到 APRS-IS 網路',
+                    infotext='啟用信標前，請確認接收機位置設定正確',
                 ),
                 DropdownInput(
                     "aprs_igate_symbol",
@@ -47,7 +47,7 @@ class ReportingController(SettingsFormController):
                 TextInput(
                     "aprs_igate_comment",
                     'APRS 信標文本',
-                    infotext='此文本將作為 APRS 注釋隨信標一起發送',
+                    infotext='此文本將作為 APRS 注釋隨信標一起傳送',
                     converter=OptionalConverter(),
                 ),
                 NumberInput(
@@ -66,43 +66,43 @@ class ReportingController(SettingsFormController):
                 DropdownInput("aprs_igate_dir", '天線方向', AprsAntennaDirections),
             ),
             Section(
-                'PSKReporter 設置',
+                'PSKReporter 設定',
                 CheckboxInput(
                     "pskreporter_enabled",
-                    '啟用向 pskreporter.info 發送發現報告',
+                    '啟用向 pskreporter.info 傳送發現報告',
                 ),
                 TextInput(
                     "pskreporter_callsign",
                     'pskreporter 呼號',
-                    infotext='此呼號將用於向 pskreporter.info 發送發現報告',
+                    infotext='此呼號將用於向 pskreporter.info 傳送發現報告',
                 ),
                 TextInput(
                     "pskreporter_antenna_information",
-                    '天線信息',
-                    infotext='隨發現報告發送到 pskreporter 的天線說明',
+                    '天線資訊',
+                    infotext='隨發現報告傳送到 pskreporter 的天線說明',
                     converter=OptionalConverter(),
                 ),
                 TextInput(
                     "pskreporter_rig_information",
-                    '電臺信息',
-                    infotext='隨發現報告發送到 pskreporter 的 SDR 說明',
+                    '電台資訊',
+                    infotext='隨發現報告傳送到 pskreporter 的 SDR 說明',
                     converter=OptionalConverter(),
                 ),
             ),
             Section(
-                'WSPRnet 設置',
+                'WSPRnet 設定',
                 CheckboxInput(
                     "wsprnet_enabled",
-                    '啟用向 wsprnet.org 發送發現報告',
+                    '啟用向 wsprnet.org 傳送發現報告',
                 ),
                 TextInput(
                     "wsprnet_callsign",
                     'wsprnet 呼號',
-                    infotext='此呼號將用於向 wsprnet.org 發送發現報告',
+                    infotext='此呼號將用於向 wsprnet.org 傳送發現報告',
                 ),
             ),
             Section(
-                'Sondehub 設置',
+                'Sondehub 設定',
                 CheckboxInput(
                     "sondehub_enabled",
                     '啟用 Sondehub 遙測上報',
@@ -114,56 +114,56 @@ class ReportingController(SettingsFormController):
                 ),
                 TextInput(
                     "sondehub_antenna",
-                    '天線信息',
-                    infotext='隨監聽報告發送到 Sondehub 的天線說明',
+                    '天線資訊',
+                    infotext='隨監聽報告傳送到 Sondehub 的天線說明',
                     converter=TextConverter(),
                 ),
             ),
             Section(
-                'AIS 上報器設置',
+                'AIS 上報器設定',
                 CheckboxInput(
                     "aisreporter_enabled",
-                    '啟用向 VesselFinder 發送 AIS 數據',
+                    '啟用向 VesselFinder 傳送 AIS 資料',
                 ),
                 TextInput(
                     "aisreporter_udp_hosts",
                     'AIS UDP 主機',
-                    infotext='AIS 接收機主機名列表，以逗號分隔。',
+                    infotext='AIS 接收機主機名清單，以逗號分隔。',
                 ),
                 TextInput(
                     "aisreporter_udp_ports",
                     'AIS UDP 埠',
-                    infotext='AIS 接收機 UDP 埠列表，以逗號分隔',
+                    infotext='AIS 接收機 UDP 埠清單，以逗號分隔',
                 ),
             ),
             Section(
-                'MQTT 設置',
+                'MQTT 設定',
                 CheckboxInput(
                     "mqtt_enabled",
                     '啟用向 MQTT 發布報告',
                 ),
                 CheckboxInput(
                     "report_clients",
-                    '上報連接到伺服器的客戶端（使用公共 MQTT 代理時請禁用！）',
+                    '上報連線到伺服器的用戶端（使用公共 MQTT 代理時請停用！）',
                 ),
                 CheckboxInput(
                     "report_radio",
-                    '上報伺服器啟動和 SDR 配置方案變更（使用公共 MQTT 代理時請禁用！）',
+                    '上報伺服器啟動和 SDR 設定檔變更（使用公共 MQTT 代理時請停用！）',
                 ),
                 TextInput(
                     "mqtt_host",
-                    '代理地址',
-                    infotext='發送報告的目標 MQTT 代理地址（地址[:埠]）',
+                    '代理位址',
+                    infotext='傳送報告的目標 MQTT 代理位址（位址[:埠]）',
                     validator=AddressAndOptionalPortValidator(),
                 ),
                 TextInput(
                     "mqtt_client_id",
-                    '客戶端 ID',
+                    '用戶端 ID',
                     converter=OptionalConverter(),
                 ),
                 TextInput(
                     "mqtt_user",
-                    '用戶名',
+                    '使用者名',
                     converter=OptionalConverter(),
                 ),
                 PasswordInput(
@@ -178,7 +178,7 @@ class ReportingController(SettingsFormController):
                 TextInput(
                     "mqtt_topic",
                     'MQTT 主題',
-                    infotext='發布報告的 MQTT 主題（默認：openwebrx）',
+                    infotext='發布報告的 MQTT 主題（預設：openwebrx）',
                     converter=OptionalConverter(),
                 ),
                 CheckboxInput(
@@ -187,11 +187,11 @@ class ReportingController(SettingsFormController):
                 ),
                 CheckboxInput(
                     "mqtt_aircraft",
-                    '通過 MQTT 接收航空器數據',
+                    '通過 MQTT 接收航空器資料',
                 ),
                 CheckboxInput(
                     "mqtt_ais",
-                    '通過 MQTT 接收船舶數據',
+                    '通過 MQTT 接收船舶資料',
                 ),
                 CheckboxInput(
                     "mqtt_aprs",
@@ -211,14 +211,14 @@ class ReportingController(SettingsFormController):
                 ),
             ),
             Section(
-                'RigControl 設置',
+                'RigControl 設定',
                 CheckboxInput(
                     "rig_enabled",
-                    '啟用向獨立收發信機發送變更',
+                    '啟用向獨立收發信機傳送變更',
                 ),
                 CheckboxInput(
                     "rig_tx_enabled",
-                    '啟用向收發信機發送 PTT（需要魔法密鑰）',
+                    '啟用向收發信機傳送 PTT（需要魔法金鑰）',
                 ),
                 DropdownInput(
                     "rig_model",
@@ -228,14 +228,14 @@ class ReportingController(SettingsFormController):
                 ),
                 TextInput(
                     "rig_device",
-                    '收發信機 CAT 設備',
-                    infotext='用於控制收發信機的設備或 IP 地址:埠',
+                    '收發信機 CAT 裝置',
+                    infotext='用於控制收發信機的裝置或 IP 位址:埠',
                     validator=RigCtlDeviceValidator(),
                 ),
                 NumberInput(
                     "rig_address",
-                    '收發信機 CI-V 地址',
-                    infotext='可選的收發信機 CI-V 地址（Icom 使用）',
+                    '收發信機 CI-V 位址',
+                    infotext='可選的收發信機 CI-V 位址（Icom 使用）',
                 ),
             )
         ]

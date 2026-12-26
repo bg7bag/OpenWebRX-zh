@@ -3,7 +3,7 @@ from owrx.form.input import DropdownEnum
 
 class AprsBeaconSymbols(DropdownEnum):
     BEACON_RECEIVE_ONLY = ("R&", '僅接收 IGate')
-    BEACON_HF_GATEWAY = ("/&", 'HF 網關')
+    BEACON_HF_GATEWAY = ("/&", 'HF 閘道')
     BEACON_IGATE_GENERIC = ("I&", '通用 Igate（請使用更具體的疊加符號）')
     BEACON_PSKMAIL = ("P&", 'PSKmail 節點')
     BEACON_TX_1 = ("T&", '路徑設為 1 跳的 TX IGate')

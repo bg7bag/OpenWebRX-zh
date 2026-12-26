@@ -33,7 +33,7 @@ $.fn.imageUpload = function() {
                 reader.readAsArrayBuffer(e.target.files[0]);
                 reader.onprogress = function(e) {
                     if (e.loaded > maxSize) {
-                        handleError('超過最大文件大小');
+                        handleError('超過最大檔案大小');
                         $uploadButton.prop('disabled', false);
                         $spinner.remove();
                         reader.abort();
@@ -41,7 +41,7 @@ $.fn.imageUpload = function() {
                 };
                 reader.onload = function(e) {
                     if (e.loaded > maxSize) {
-                        handleError('超過最大文件大小');
+                        handleError('超過最大檔案大小');
                         $uploadButton.prop('disabled', false);
                         $spinner.remove();
                         return;

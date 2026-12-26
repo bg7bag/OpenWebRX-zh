@@ -12,35 +12,35 @@ var mapSources = [
         url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
         options: {
             maxZoom: 17,
-            attribution: '地圖數據：&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者, <a href="http://viewfinderpanoramas.org">SRTM</a> | 地圖樣式：&copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
+            attribution: '地圖資料：&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者, <a href="http://viewfinderpanoramas.org">SRTM</a> | 地圖樣式：&copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
         }
     },
     {
         name: 'Esri WorldTopo',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
         config: {
-            attribution: '瓦片 &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), 及 GIS 用戶社區'
+            attribution: '圖磚 &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), 及 GIS 使用者社區'
         }
     },
     {
         name: 'Esri WorldStreet',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
         options: {
-            attribution: '瓦片 &copy; Esri &mdash; 來源： Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
+            attribution: '圖磚 &copy; Esri &mdash; 來源： Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
         }
     },
     {
         name: 'Esri WorldImagery',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         options: {
-            attribution: '瓦片 &copy; Esri &mdash; 來源： Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, 及 GIS 用戶社區'
+            attribution: '圖磚 &copy; Esri &mdash; 來源： Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, 及 GIS 使用者社區'
         }
     },
     {
         name: 'Esri NatGeoWorld',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
         options: {
-            attribution: '瓦片 &copy; Esri &mdash; National Geographic, Esri, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
+            attribution: '圖磚 &copy; Esri &mdash; National Geographic, Esri, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
             maxZoom: 16
         }
     },
@@ -48,7 +48,7 @@ var mapSources = [
         name: 'Esri WorldGray',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         options: {
-            attribution: '瓦片 &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+            attribution: '圖磚 &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
             maxZoom: 16
         }
     },
@@ -87,7 +87,7 @@ var mapSources = [
             noWrap: true,
             attribution: '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a>, &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> 貢獻者',
         },
-        info: '使用 Stadia 地圖須先註冊。註冊後可在帳戶設置中將您的域名加入白名單。'
+        info: '使用 Stadia 地圖須先註冊。註冊後可在帳戶設定中將您的域名加入白名單。'
     },
     {
         name: 'Stadia AlidadeDark',
@@ -97,7 +97,7 @@ var mapSources = [
             noWrap: true,
             attribution: '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a>, &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> 貢獻者'
         },
-        info: '使用 Stadia 地圖須先註冊。註冊後可在帳戶設置中將您的域名加入白名單。'
+        info: '使用 Stadia 地圖須先註冊。註冊後可在帳戶設定中將您的域名加入白名單。'
     },
 ];
 
@@ -107,7 +107,7 @@ var mapExtraLayers = [
         url: 'https://tile.openweathermap.org/map/{layer}/{z}/{x}/{y}.png?appid={apikey}',
         options: {
             layer: 'clouds_new',
-            attribution: '地圖數據：&copy; OpenWeatherMap'
+            attribution: '地圖資料：&copy; OpenWeatherMap'
         },
         depends: "weather_key"
     },
@@ -116,7 +116,7 @@ var mapExtraLayers = [
         url: 'https://tile.openweathermap.org/map/{layer}/{z}/{x}/{y}.png?appid={apikey}',
         options: {
             layer: 'precipitation_new',
-            attribution: '地圖數據：&copy; OpenWeatherMap'
+            attribution: '地圖資料：&copy; OpenWeatherMap'
         },
         depends: "weather_key"
     },
@@ -124,7 +124,7 @@ var mapExtraLayers = [
         name: 'WeatherRadar-USA',
         url: 'http://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png',
         options: {
-            attribution: '地圖數據：&copy; Iowa State University'
+            attribution: '地圖資料：&copy; Iowa State University'
         },
         depends: "!weather_key"
     },
@@ -132,7 +132,7 @@ var mapExtraLayers = [
         name: 'OpenSeaMap',
         url: 'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
         options: {
-            attribution: '地圖數據：&copy; <a href="http://www.openseamap.org">OpenSeaMap</a> 貢獻者'
+            attribution: '地圖資料：&copy; <a href="http://www.openseamap.org">OpenSeaMap</a> 貢獻者'
         },
     },
     {

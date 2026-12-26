@@ -36,7 +36,7 @@ AudioBufferProgressBar = function(el) {
 AudioBufferProgressBar.prototype = new ProgressBar();
 
 AudioBufferProgressBar.prototype.getDefaultText = function() {
-    return '音頻緩衝 [0 ms]';
+    return '音訊緩衝 [0 ms]';
 };
 
 AudioBufferProgressBar.prototype.setSampleRate = function(sampleRate) {
@@ -54,7 +54,7 @@ AudioBufferProgressBar.prototype.setBuffersize = function(buffersize) {
     if (underrun) {
         text = "欠載";
     }
-    this.set(audio_buffer_value, "音頻" + text + " [" + (audio_buffer_value).toFixed(1) + " s]", overrun || underrun);
+    this.set(audio_buffer_value, "音訊" + text + " [" + (audio_buffer_value).toFixed(1) + " s]", overrun || underrun);
 };
 
 
@@ -65,12 +65,12 @@ NetworkSpeedProgressBar = function(el) {
 NetworkSpeedProgressBar.prototype = new ProgressBar();
 
 NetworkSpeedProgressBar.prototype.getDefaultText = function() {
-    return '網絡用量 [0 kbps]';
+    return '網路用量 [0 kbps]';
 };
 
 NetworkSpeedProgressBar.prototype.setSpeed = function(speed) {
     var speedInKilobits = speed * 8 / 1000;
-    this.set(speedInKilobits / 2000, "網絡用量 [" + speedInKilobits.toFixed(1) + " kbps]", false);
+    this.set(speedInKilobits / 2000, "網路用量 [" + speedInKilobits.toFixed(1) + " kbps]", false);
 };
 
 AudioSpeedProgressBar = function(el) {
@@ -80,11 +80,11 @@ AudioSpeedProgressBar = function(el) {
 AudioSpeedProgressBar.prototype = new ProgressBar();
 
 AudioSpeedProgressBar.prototype.getDefaultText = function() {
-    return '音頻流 [0 kbps]';
+    return '音訊流 [0 kbps]';
 };
 
 AudioSpeedProgressBar.prototype.setSpeed = function(speed) {
-    this.set(speed / 1000000, "音頻流 [" + (speed / 1000).toFixed(0) + " kbps]", false);
+    this.set(speed / 1000000, "音訊流 [" + (speed / 1000).toFixed(0) + " kbps]", false);
 };
 
 AudioOutputProgressBar = function(el, sampleRate) {
@@ -94,7 +94,7 @@ AudioOutputProgressBar = function(el, sampleRate) {
 AudioOutputProgressBar.prototype = new ProgressBar();
 
 AudioOutputProgressBar.prototype.getDefaultText = function() {
-    return '音頻輸出 [0 sps]';
+    return '音訊輸出 [0 sps]';
 };
 
 AudioOutputProgressBar.prototype.setSampleRate = function(sampleRate) {
@@ -103,7 +103,7 @@ AudioOutputProgressBar.prototype.setSampleRate = function(sampleRate) {
 };
 
 AudioOutputProgressBar.prototype.setAudioRate = function(audioRate) {
-    this.set(audioRate / this.maxRate, "音頻輸出 [" + (audioRate / 1000).toFixed(1) + " ksps]", audioRate > this.maxRate || audioRate < this.minRate);
+    this.set(audioRate / this.maxRate, "音訊輸出 [" + (audioRate / 1000).toFixed(1) + " ksps]", audioRate > this.maxRate || audioRate < this.minRate);
 };
 
 ClientsProgressBar = function(el) {
@@ -115,7 +115,7 @@ ClientsProgressBar = function(el) {
 ClientsProgressBar.prototype = new ProgressBar();
 
 ClientsProgressBar.prototype.getDefaultText = function() {
-    return '客戶端 [1]';
+    return '用戶端 [1]';
 };
 
 ClientsProgressBar.prototype.setClients = function(clients) {
@@ -129,7 +129,7 @@ ClientsProgressBar.prototype.setMaxClients = function(maxClients) {
 };
 
 ClientsProgressBar.prototype.render = function() {
-    this.set(this.clients / this.maxClients, "客戶端 [" + this.clients + "]", this.clients > this.maxClients * 0.85);
+    this.set(this.clients / this.maxClients, "用戶端 [" + this.clients + "]", this.clients > this.maxClients * 0.85);
 };
 
 CpuProgressBar = function(el) {

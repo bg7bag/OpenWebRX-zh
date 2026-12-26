@@ -72,7 +72,7 @@ class SettingsFormController(AuthorizationMixin, BreadcrumbMixin, WebpageControl
 
     def render_buttons(self):
         return """
-            <button type="submit" class="btn btn-primary">應用並保存</button>
+            <button type="submit" class="btn btn-primary">應用並儲存</button>
         """
 
     def indexAction(self):
@@ -156,7 +156,7 @@ class SettingsFormController(AuthorizationMixin, BreadcrumbMixin, WebpageControl
             <div class="card text-white bg-danger">
                 <div class="card-header">錯誤</div>
                 <div class="card-body">
-                    <div>由於出錯，您的設置無法保存：</div>
+                    <div>由於出錯，您的設定無法儲存：</div>
                     <div>{error}</div>
                 </div>
             </div>
@@ -168,4 +168,4 @@ class SettingsFormController(AuthorizationMixin, BreadcrumbMixin, WebpageControl
 class SettingsBreadcrumb(Breadcrumb):
     def __init__(self):
         super().__init__([])
-        self.append(BreadcrumbItem('設置', "settings"))
+        self.append(BreadcrumbItem('設定', "settings"))

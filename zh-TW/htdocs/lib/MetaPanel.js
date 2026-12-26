@@ -706,7 +706,7 @@ DabMetaPanel.prototype.update = function(data) {
         });
         this.$select.html(
             options.join('') +
-            '<option value="" disabled selected hidden>加載中…</option>'
+            '<option value="" disabled selected hidden>載入中…</option>'
         );
 
         var me = this;
@@ -724,7 +724,7 @@ DabMetaPanel.prototype.clear = function() {
     this.service_id = 0;
     $(this.el).find('.dab-auto-clear').empty();
     this.$select.html(
-        '<option value="" disabled selected hidden>加載中…</option>'
+        '<option value="" disabled selected hidden>載入中…</option>'
     );
 };
 
@@ -753,7 +753,7 @@ function DrmMetaPanel(el) {
             '<div class="drm-line">' +
                 '<span class="drm-left">模式</span>' +
                 '<span class="drm-right drm-mode">-</span>' +
-                '<span class="drm-left">帶寬</span>' +
+                '<span class="drm-left">頻寬</span>' +
                 '<span class="drm-right drm-bandwidth">-</span>' +
             '</div>' +
             '<div class="drm-line">' +
@@ -772,8 +772,8 @@ function DrmMetaPanel(el) {
                 '</span>' +
             '</div>' +
             '<div class="drm-separator">' +
-                '<span class="drm-audio drm-indicator">音頻</span>' +
-                '<span class="drm-data drm-indicator">數據</span>' +
+                '<span class="drm-audio drm-indicator">音訊</span>' +
+                '<span class="drm-data drm-indicator">資料</span>' +
                 '<span class="drm-indicator drm-guide">指南</span>' +
                 '<span class="drm-indicator drm-journaline">Journaline</span>' +
                 '<span class="drm-indicator drm-slideshow">幻燈片</span>' +
@@ -846,7 +846,7 @@ DrmMetaPanel.prototype.update = function(data) {
             var id = '0x' + entry.id.toUpperCase();
             var type = entry.program_type? entry.program_type.name
                      : entry.is_audio? entry.audio_mode
-                     : '數據';
+                     : '資料';
 
             programs +=
                 '<div class="drm-program">' +
@@ -963,7 +963,7 @@ TetraMetaPanel.prototype.update = function(data) {
     if (data.ft)
         html += this.row('TS:', data.ft);
     if (data.network)
-        html += this.row('網絡：', data.network);
+        html += this.row('網路：', data.network);
     if (data.mcc)
         html += this.row('CCode:', data.mcc + ',' + data.mnc + ',' + data.bcc);
     html += this.row('','');
@@ -975,7 +975,7 @@ TetraMetaPanel.prototype.update = function(data) {
     html += this.row('','');
     html += this.row('','');
     if (data.rfdb)
-        html += this.row('信號：', data.rfdb.toFixed(1) + 'dB');
+        html += this.row('訊號：', data.rfdb.toFixed(1) + 'dB');
     if (data.offset)
         html += this.row('偏移：', data.offset + 'Hz');
 

@@ -13,7 +13,7 @@ class ImageInput(Input, metaclass=ABCMeta):
                     <img class="{classes}" src="{url}" alt="{label}"/>
                 </div>
                 <button type="button" class="btn btn-primary upload">上傳新圖片…</button>
-                <button type="button" class="btn btn-secondary restore">恢復原始圖片</button>
+                <button type="button" class="btn btn-secondary restore">還原原始圖片</button>
             </div>
         """.format(
             id=self.id,

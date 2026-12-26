@@ -345,7 +345,7 @@ $.fn.bookmarktable = function() {
             row.append($(
                 '<td>' +
                     '<div class="btn-group btn-group-sm">' +
-                        '<button type="button" class="btn btn-primary bookmark-save">保存</button>' +
+                        '<button type="button" class="btn btn-primary bookmark-save">儲存</button>' +
                         '<button type="button" class="btn btn-secondary bookmark-cancel">取消</button>' +
                     '</div>' +
                 '</td>'

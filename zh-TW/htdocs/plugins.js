@@ -34,11 +34,11 @@ Plugins.load = async function (name) {
     }
 
     if (name in Plugins) {
-        console.warn(Plugins._banner(name) + '已加載' + (Plugins[name]._script_loaded ? '，來源：' + Plugins[name]._script_loaded : ''));
+        console.warn(Plugins._banner(name) + '已載入' + (Plugins[name]._script_loaded ? '，來源：' + Plugins[name]._script_loaded : ''));
         return;
     }
 
-    Plugins._debug(Plugins._banner(name) + '正在加載。');
+    Plugins._debug(Plugins._banner(name) + '正在載入。');
 
     var script_src = path + name + ".js";
     var style_src = path + name + '.css';
@@ -57,7 +57,7 @@ Plugins.load = async function (name) {
         await Plugins._load_script(script_src);
     } catch (e) {
         // plugin cannot be loaded
-        Plugins._debug(Plugins._banner(name) + '無法加載（不存在或存在錯誤）。');
+        Plugins._debug(Plugins._banner(name) + '無法載入（不存在或存在錯誤）。');
         return;
     }
 
@@ -78,13 +78,13 @@ Plugins.load = async function (name) {
     if (!('no_css' in Plugins[name])) {
         Plugins._load_style(style_src).then(function () {
             Plugins[name]._style_loaded = style_src;
-            Plugins._debug(Plugins._banner(name) + '已加載。');
+            Plugins._debug(Plugins._banner(name) + '已載入。');
         }).catch(function () {
-            console.warn(Plugins._banner(name) + '腳本已加載，但未找到 CSS。');
+            console.warn(Plugins._banner(name) + '腳本已載入，但未找到 CSS。');
         });
     } else {
         // plugin has no_css
-        Plugins._debug(Plugins._banner(name) + '已加載。');
+        Plugins._debug(Plugins._banner(name) + '已載入。');
     }
 }
 
@@ -99,13 +99,13 @@ Plugins.isLoaded = function (name, version = 0) {
 
 // Initialize plugin loading. We should load the init.js for the {type}. This init() is called onDomReady.
 Plugins.init = function () {
-    Plugins._debug("正在加載 " + Plugins._type + " 插件。");
+    Plugins._debug("正在載入 " + Plugins._type + " 外掛。");
 
     // load the init.js for the {type}... user should load their plugins there.
     Plugins._load_script('static/plugins/' + Plugins._type + "/init.js").then(function () {
         Plugins._initialized = true;
     }).catch(function () {
-        Plugins._debug('沒有要加載的插件。');
+        Plugins._debug('沒有要載入的外掛。');
     })
 }
 
@@ -139,5 +139,5 @@ Plugins._debug = function (msg) {
 }
 
 Plugins._banner = function (name) {
-    return '插件：' + (Plugins[name] && Plugins[name]._remote ? '[遠程]' : '[本地]') + ' "' + name + '" ';
+    return '外掛：' + (Plugins[name] && Plugins[name]._remote ? '[遠端]' : '[本機]') + ' "' + name + '" ';
 }

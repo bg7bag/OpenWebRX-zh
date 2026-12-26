@@ -244,7 +244,7 @@ AudioEngine.prototype.setupResampling = function() { //both at the server and th
     if (!audio_params) {
         this.resamplingFactor = 0;
         this.outputRate = 0;
-        divlog('您的音效卡採樣率（' + targetRate + '）不受支持。<br />請更改作業系統的默認設置以解決此問題。', 1);
+        divlog('您的音效卡取樣率（' + targetRate + '）不受支援。<br />請變更作業系統的預設設定以解決此問題。', 1);
     } else {
         this.resamplingFactor = audio_params.resamplingFactor;
         this.outputRate = audio_params.outputRate;
@@ -254,7 +254,7 @@ AudioEngine.prototype.setupResampling = function() { //both at the server and th
     if (!hd_audio_params) {
         this.hdResamplingFactor = 0;
         this.hdOutputRate = 0;
-        divlog('您的音效卡採樣率（' + targetRate + '）不支持 HD 音頻。<br />請更改作業系統的默認設置以解決此問題。', 1);
+        divlog('您的音效卡取樣率（' + targetRate + '）不支援 HD 音訊。<br />請變更作業系統的預設設定以解決此問題。', 1);
     } else {
         this.hdResamplingFactor = hd_audio_params.resamplingFactor;
         this.hdOutputRate = hd_audio_params.outputRate;

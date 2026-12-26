@@ -34,7 +34,7 @@ class ServiceController(AuthorizationMixin, WebpageController):
                 <table class='table'>
                     <tr>
                         <th>服務</th>
-                        <th>SDR 配置方案</th>
+                        <th>SDR 設定檔</th>
                         <th>頻率</th>
                     </tr>
                     {services}
@@ -87,9 +87,9 @@ class ServiceController(AuthorizationMixin, WebpageController):
         ts = Repeaters.getSharedInstance().lastDownloaded()
         if ts > 0:
             ts = ServiceController.renderTime(ts)
-            result += "<div style='color:#00FF00;text-align:center;'>中繼臺資料庫下載於 {0}。</div>\n".format(ts)
+            result += "<div style='color:#00FF00;text-align:center;'>中繼台資料庫下載於 {0}。</div>\n".format(ts)
         else:
-            result += "<div style='color:#FF0000;text-align:center;'>中繼臺資料庫尚未下載。</div>\n"
+            result += "<div style='color:#FF0000;text-align:center;'>中繼台資料庫尚未下載。</div>\n"
         ts = Receivers.getSharedInstance().lastDownloaded()
         if ts > 0:
             ts = ServiceController.renderTime(ts)

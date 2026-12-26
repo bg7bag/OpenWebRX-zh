@@ -220,7 +220,7 @@ KeyPlugin.init = function() {
 
     settings.insertAdjacentHTML('beforeend',
       '<div class="openwebrx-panel-line" style="display:flex;gap:10px;padding:5px 0px;align-items:center;">'
-    + '<label for="magic-key-input" style="flex:none;">密鑰</label>'
+    + '<label for="magic-key-input" style="flex:none;">金鑰</label>'
     + '<input type="text" id="magic-key-input" style="flex:1;min-width:0;box-sizing:border-box">'
     + '</div>'
     );
@@ -279,7 +279,7 @@ RigPlugin.init = function() {
     + '<input type="button" class="openwebrx-button" value="&#9003; 發射" '
     + 'style="width:95%;font-size:12pt;font-weight:bold;background:white;color:red;">'
     + '</div>';
-    var ptt = Plugins.addSection(this.myname, '電臺', content).querySelector('input');
+    var ptt = Plugins.addSection(this.myname, '電台', content).querySelector('input');
     this.ptt = ptt;
 
     ptt.addEventListener('pointerdown', this.start);

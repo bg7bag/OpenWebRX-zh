@@ -19,7 +19,7 @@ class ReceiverKeysInput(TextAreaInput):
             id,
             label,
             infotext='將您在收錄網站（例如 '
-            + '<a href="https://www.receiverbook.de" target="_blank">Receiverbook</a>）上收到的密鑰填在這裡，每行一個',
+            + '<a href="https://www.receiverbook.de" target="_blank">Receiverbook</a>）上收到的金鑰填在這裡，每行一個',
         )
 
     def input_properties(self, value, errors):

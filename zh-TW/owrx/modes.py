@@ -468,7 +468,7 @@ class Modes(object):
         # See JavaScript code for client-side audio recording.
         ServiceOnlyMode(
             "audio",
-            '音頻錄製器',
+            '音訊錄製器',
             underlying=["am", "usb", "lsb", "nfm", "sam", "cw"],
             requirements=["mp3"],
             service=True,

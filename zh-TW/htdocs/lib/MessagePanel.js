@@ -290,7 +290,7 @@ PocsagMessagePanel.prototype.render = function() {
     $(this.el).append($(
         '<table>' +
             '<thead><tr>' +
-                '<th class="address">地址</th>' +
+                '<th class="address">位址</th>' +
                 '<th class="message">消息</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
@@ -397,7 +397,7 @@ HfdlMessagePanel.prototype.render = function() {
                 '<th class="timestamp">時間</th>' +
                 '<th class="flight">航班</th>' +
                 '<th class="aircraft">航空器</th>' +
-                '<th class="data">數據</th>' +
+                '<th class="data">資料</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
         '</table>'
@@ -501,7 +501,7 @@ AdsbMessagePanel.prototype.render = function() {
                 '<th class="distance">距離</th>' +
                 '<th class="altitude">高度&nbsp;(ft)</th>' +
                 '<th class="speed">速度&nbsp;(kt)</th>' +
-                '<th class="rssi">信號</th>' +
+                '<th class="rssi">訊號</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
         '</table>'
@@ -606,9 +606,9 @@ DscMessagePanel.prototype.render = function() {
         '<table>' +
             '<thead><tr>' +
                 '<th class="timestamp">UTC</th>' +
-                '<th class="src">發送方</th>' +
+                '<th class="src">傳送方</th>' +
                 '<th class="dst">接收方</th>' +
-                '<th class="data">數據</th>' +
+                '<th class="data">資料</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
         '</table>'
@@ -699,7 +699,7 @@ IsmMessagePanel.prototype.render = function() {
         '<table>' +
             '<thead><tr>' +
                 '<th class="address">ID</th>' +
-                '<th class="device">設備</th>' +
+                '<th class="device">裝置</th>' +
                 '<th class="timestamp">時間</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
@@ -776,7 +776,7 @@ SstvMessagePanel.prototype.render = function() {
     $(this.el).append($(
         '<table>' +
             '<thead><tr>' +
-                '<th class="message">圖像</th>' +
+                '<th class="message">影像</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
         '</table>'
@@ -1062,9 +1062,9 @@ MeshtasticMessagePanel.prototype.render = function() {
         '<table>' +
             '<thead><tr>' +
                 '<th class="timestamp">時間</th>' +
-                '<th class="src">發送方</th>' +
+                '<th class="src">傳送方</th>' +
                 '<th class="dst">接收方</th>' +
-                '<th class="data">數據</th>' +
+                '<th class="data">資料</th>' +
             '</tr></thead>' +
             '<tbody></tbody>' +
         '</table>'

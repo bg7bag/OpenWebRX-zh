@@ -880,7 +880,7 @@ function on_ws_recv(evt) {
             if (params.server && params.server === 'openwebrx' && params.version) {
                 versionInfo = 'OpenWebRX+ 版本：' + params.version;
             }
-            divlog('伺服器已確認 WebSocket 連接，' + versionInfo);
+            divlog('伺服器已確認 WebSocket 連線，' + versionInfo);
         } else {
             try {
                 var json = JSON.parse(evt.data);
@@ -926,11 +926,11 @@ function on_ws_recv(evt) {
                         if ('audio_compression' in config) {
                             var audio_compression = config['audio_compression'];
                             audioEngine.setCompression(audio_compression);
-                            divlog("音頻流已" + ((audio_compression === "adpcm") ? "壓縮" : "未壓縮") + "。");
+                            divlog("音訊流已" + ((audio_compression === "adpcm") ? "壓縮" : "未壓縮") + "。");
                         }
                         if ('fft_compression' in config) {
                             fft_compression = config['fft_compression'];
-                            divlog("FFT 數據流已" + ((fft_compression === "adpcm") ? "壓縮" : "未壓縮") + "。");
+                            divlog("FFT 資料流已" + ((fft_compression === "adpcm") ? "壓縮" : "未壓縮") + "。");
                         }
                         if ('max_clients' in config)
                             $('#openwebrx-bar-clients').progressbar().setMaxClients(config['max_clients']);
@@ -1204,7 +1204,7 @@ function on_ws_recv(evt) {
 function on_ws_opened() {
     $('#openwebrx-error-overlay').hide();
     ws.send("SERVER DE CLIENT client=openwebrx.js type=receiver");
-    divlog("已打開 WebSocket 連接：" + ws.url);
+    divlog("已開啟 WebSocket 連線：" + ws.url);
     if (!networkSpeedMeasurement) {
         networkSpeedMeasurement = new Measurement();
         networkSpeedMeasurement.report(60000, 1000, function(rate){
@@ -1245,7 +1245,7 @@ var mute = false;
 var audio_buffer_maximal_length_sec = 1; //actual number of samples are calculated from sample rate
 
 function onAudioStart(apiType){
-    divlog('Web Audio API 初始化成功，使用 ' + apiType  + ' API，採樣率：' + audioEngine.getSampleRate() + " Hz");
+    divlog('Web Audio API 初始化成功，使用 ' + apiType  + ' API，取樣率：' + audioEngine.getSampleRate() + " Hz");
 
     hideOverlay();
 
@@ -1274,7 +1274,7 @@ function on_ws_closed() {
         // initial value: 1s
         reconnect_timeout = 1000;
     }
-    divlog("WebSocket 意外關閉。將在 " + reconnect_timeout / 1000 + " 秒後嘗試重新連接…", 1);
+    divlog("WebSocket 意外關閉。將在 " + reconnect_timeout / 1000 + " 秒後嘗試重新連線…", 1);
 
     setTimeout(open_websocket, reconnect_timeout);
 }
@@ -1301,7 +1301,7 @@ function open_websocket() {
     var ws_url = href + "ws/";
 
     if (!("WebSocket" in window))
-        divlog("您的瀏覽器不支持 WebSocket，而 WebRX 運行需要它。請升級到兼容 HTML5 的瀏覽器。");
+        divlog("您的瀏覽器不支援 WebSocket，而 WebRX 運行需要它。請升級到相容 HTML5 的瀏覽器。");
     ws = new WebSocket(ws_url);
     ws.onopen = on_ws_opened;
     ws.onmessage = on_ws_recv;

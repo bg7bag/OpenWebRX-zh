@@ -68,7 +68,7 @@ class AddressAndOptionalPortValidator(Validator):
             try:
                 port = int(parts[1])
             except ValueError:
-                raise ValidationError(key, '埠號必須為數字')
+                raise ValidationError(key, '埠號必須為數位')
             if not 0 <= port <= 65535:
                 raise ValidationError(key, '埠號超出範圍')
 
@@ -89,10 +89,10 @@ class UrlValidator(Validator):
 class AlsaDeviceValidator(Validator):
     def validate(self, key, value) -> None:
         if not re.fullmatch(r"\w+(:CARD=\w+(,DEV=\d+)?)?", value):
-            raise ValidationError(key, '值不是有效的 ALSA 設備名稱')
+            raise ValidationError(key, '值不是有效的 ALSA 裝置名稱')
 
 
 class RigCtlDeviceValidator(Validator):
     def validate(self, key, value) -> None:
         if not re.fullmatch(r"(/dev(/\w+)+)|(\w+(\.\w+)*(:\d+)?)", value):
-            raise ValidationError(key, '值不是有效的設備名稱或 IP 地址:埠')
+            raise ValidationError(key, '值不是有效的裝置名稱或 IP 位址:埠')

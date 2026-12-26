@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-    <title>OpenWebRX+ 設置</title>
+    <title>OpenWebRX+ 設定</title>
     <link rel="shortcut icon" type="image/x-icon" href="../static/favicon.ico" />
     <link rel="stylesheet" href="../static/css/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="../static/css/admin.css" />
@@ -21,8 +21,8 @@ ${header}
     <div class="row mt-3 bookmarks">
         ${bookmarks}
         <div class="buttons container">
-            <button type="button" class="btn btn-info bookmark-import">導入個人書籤…</button>
-            <button type="button" class="btn btn-primary bookmark-add">添加新書籤</button>
+            <button type="button" class="btn btn-info bookmark-import">匯入個人書籤…</button>
+            <button type="button" class="btn btn-primary bookmark-add">新增新書籤</button>
         </div>
     </div>
     ${breadcrumb}
@@ -50,18 +50,18 @@ ${header}
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5>從個人書籤導入</h5>
+                <h5>從個人書籤匯入</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="關閉">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <p>請選擇要導入的書籤：</p>
+                <p>請選擇要匯入的書籤：</p>
                 <div class="bookmark-list"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary cancel" data-dismiss="modal">取消</button>
-                <button type="button" class="btn btn-primary confirm">導入</button>
+                <button type="button" class="btn btn-primary confirm">匯入</button>
             </div>
         </div>
     </div>

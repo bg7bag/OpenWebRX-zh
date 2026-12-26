@@ -187,7 +187,7 @@ BookmarkBar.prototype.sanitizeBookmark = function(b) {
     if (!b.underlying)
         b.underlying = '';
     else if (!mode.underlying)
-        return "不應設置底層調製方式。";
+        return "不應設定底層調製方式。";
     else if (mode.underlying.indexOf(b.underlying) < 0)
         return "底層調製方式無效。";
 

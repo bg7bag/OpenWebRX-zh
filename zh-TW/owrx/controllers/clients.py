@@ -28,10 +28,10 @@ class ClientController(AuthorizationMixin, WebpageController):
         return """
                 <table class='table'>
                     <tr>
-                        <th>IP 地址</th>
+                        <th>IP 位址</th>
                         <th>聊天名稱</th>
-                        <th>SDR 配置方案</th>
-                        <th>本地時間</th>
+                        <th>SDR 設定檔</th>
+                        <th>當地時間</th>
                         <th>操作</th>
                     </tr>
                     {clients}

@@ -22,7 +22,7 @@ class GainInput(Input):
             </select>
             <div class="option manual" style="display: none;">
                 <input type="number" id="{id}-manual" name="{id}-manual" value="{value}" class="{classes}"
-                placeholder="手動設備增益" step="any" {disabled}>
+                placeholder="手動裝置增益" step="any" {disabled}>
             </div>
             {stageoption}
         """.format(
@@ -145,8 +145,8 @@ class BiasTeeInput(CheckboxInput):
 
 class DirectSamplingOptions(DropdownEnum):
     DIRECT_SAMPLING_OFF = (0, '關閉')
-    DIRECT_SAMPLING_I = (1, '直接採樣（I 支路）')
-    DIRECT_SAMPLING_Q = (2, '直接採樣（Q 支路）')
+    DIRECT_SAMPLING_I = (1, '直接取樣（I 支路）')
+    DIRECT_SAMPLING_Q = (2, '直接取樣（Q 支路）')
 
     def __new__(cls, *args, **kwargs):
         value, description = args
@@ -163,7 +163,7 @@ class DirectSamplingInput(DropdownInput):
     def __init__(self):
         super().__init__(
             "direct_sampling",
-            '直接採樣',
+            '直接取樣',
             DirectSamplingOptions,
         )
 
@@ -172,8 +172,8 @@ class RemoteInput(TextInput):
     def __init__(self):
         super().__init__(
             "remote",
-            '遠程 IP 和埠',
-            infotext='要連接的遠程主機名或 IP 和埠。格式 = IP:埠',
+            '遠端 IP 和埠',
+            infotext='要連線的遠端主機名或 IP 和埠。格式 = IP:埠',
             converter=OptionalConverter(),
             validator=RequiredValidator(),
         )
@@ -264,7 +264,7 @@ class SchedulerInput(Input):
                 <button type="button" class="btn btn-sm btn-danger remove-button">X</button>
             </div>
             <div class="row">
-                <button type="button" class="btn btn-sm btn-primary col-12 add-button">添加…</button>
+                <button type="button" class="btn btn-sm btn-primary col-12 add-button">新增…</button>
             </div>
         """.format(
             rows=rows,

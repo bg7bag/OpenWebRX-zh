@@ -22,14 +22,14 @@ import threading
 class SdrDeviceBreadcrumb(SettingsBreadcrumb):
     def __init__(self):
         super().__init__()
-        self.append(BreadcrumbItem('SDR 設備設置', "settings/sdr"))
+        self.append(BreadcrumbItem('SDR 裝置設定', "settings/sdr"))
 
 
 class SdrDeviceListController(AuthorizationMixin, BreadcrumbMixin, WebpageController):
     def template_variables(self):
         variables = super().template_variables()
         variables["content"] = self.render_devices()
-        variables["title"] = 'SDR 設備設置'
+        variables["title"] = 'SDR 裝置設定'
         variables["modal"] = ""
         variables["error"] = ""
         return variables
@@ -52,10 +52,10 @@ class SdrDeviceListController(AuthorizationMixin, BreadcrumbMixin, WebpageContro
                 clients = {c: v for c, v in clients.items() if v}
                 connections = len([c for c in source.getClients() if isinstance(c, OpenWebRxReceiverClient)])
                 additional_info = """
-                    <div>{num_profiles} 個配置方案</div>
-                    <div>當前配置方案：{current_profile}</div>
-                    <div>客戶端：{clients}</div>
-                    <div>連接數：{connections}</div>
+                    <div>{num_profiles} 個設定檔</div>
+                    <div>目前設定檔：{current_profile}</div>
+                    <div>用戶端：{clients}</div>
+                    <div>連線數：{connections}</div>
                 """.format(
                     num_profiles=len(config["profiles"]),
                     current_profile=currentProfile["name"],
@@ -67,7 +67,7 @@ class SdrDeviceListController(AuthorizationMixin, BreadcrumbMixin, WebpageContro
                     s
                     for s in [
                         str(source.getState()),
-                        None if source.isEnabled() else '已禁用',
+                        None if source.isEnabled() else '已停用',
                         '失敗' if source.isFailed() else None,
                     ]
                     if s is not None
@@ -88,7 +88,7 @@ class SdrDeviceListController(AuthorizationMixin, BreadcrumbMixin, WebpageContro
                     </div>
                 </li>
             """.format(
-                device_name=config["name"] if config["name"] else '[未命名設備]',
+                device_name=config["name"] if config["name"] else '[未命名裝置]',
                 device_link="{}settings/sdr/{}".format(self.get_document_root(), quote(device_id)),
                 state=state_info,
                 additional_info=additional_info,
@@ -99,7 +99,7 @@ class SdrDeviceListController(AuthorizationMixin, BreadcrumbMixin, WebpageContro
                 {devices}
             </ul>
             <div class="buttons container">
-                <a class="btn btn-success" href="newsdr">添加新設備…</a>
+                <a class="btn btn-success" href="newsdr">新增新裝置…</a>
             </div>
         """.format(
             devices="".join(render_device(key, value) for key, value in Config.get()["sdrs"].items())
@@ -136,12 +136,12 @@ class SdrFormController(SettingsFormController, metaclass=ABCMeta):
                 </li>
                 {profile_tabs}
                 <li class="nav-item">
-                    <a href="{new_profile_link}" class="nav-link {new_profile_active}">新配置方案</a>
+                    <a href="{new_profile_link}" class="nav-link {new_profile_active}">新設定檔</a>
                 </li>
             </ul>
         """.format(
             device_link="{}settings/sdr/{}".format(self.get_document_root(), quote(self.device_id)),
-            device_name=self.device["name"] if self.device["name"] else '[未命名設備]',
+            device_name=self.device["name"] if self.device["name"] else '[未命名裝置]',
             device_active="active" if self.isDeviceActive() else "",
             new_profile_active="active" if self.isNewProfileActive() else "",
             new_profile_link="{}settings/sdr/{}/newprofile".format(self.get_document_root(), quote(self.device_id)),
@@ -154,7 +154,7 @@ class SdrFormController(SettingsFormController, metaclass=ABCMeta):
                     profile_link="{}settings/sdr/{}/profile/{}".format(
                         self.get_document_root(), quote(self.device_id), quote(profile_id)
                     ),
-                    profile_name=profile["name"] if profile["name"] else '[未命名配置方案]',
+                    profile_name=profile["name"] if profile["name"] else '[未命名設定檔]',
                     profile_active="active" if self.isProfileActive(profile_id) else "",
                 )
                 for profile_id, profile in self.device["profiles"].items()
@@ -247,7 +247,7 @@ class SdrDeviceController(SdrFormControllerWithModal):
 
     def render_remove_button(self):
         return """
-            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">移除設備…</button>
+            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">移除裝置…</button>
         """
 
     def isDeviceActive(self) -> bool:
@@ -255,25 +255,25 @@ class SdrDeviceController(SdrFormControllerWithModal):
 
     def indexAction(self):
         if self.device is None:
-            self.send_response('未找到設備', code=404)
+            self.send_response('未找到裝置', code=404)
             return
         super().indexAction()
 
     def processFormData(self):
         if self.device is None:
-            self.send_response('未找到設備', code=404)
+            self.send_response('未找到裝置', code=404)
             return
         return super().processFormData()
 
     def getModalObjectType(self):
-        return 'SDR 設備'
+        return 'SDR 裝置'
 
     def getModalConfirmUrl(self):
         return "{}settings/deletesdr/{}".format(self.get_document_root(), quote(self.device_id))
 
     def deleteDevice(self):
         if self.device_id is None:
-            return self.send_response('未找到設備', code=404)
+            return self.send_response('未找到裝置', code=404)
         config = Config.get()
         sdrs = config["sdrs"]
         del sdrs[self.device_id]
@@ -287,7 +287,7 @@ class SdrDeviceController(SdrFormControllerWithModal):
         return """
             {sections}
             <div class="card mt-2">
-                <div class="card-header">最近的設備日誌消息</div>
+                <div class="card-header">最近的裝置日誌消息</div>
                 <div class="card-body">
                     <pre class="card-text device-log-messages">{messages}</pre>
                 </div>
@@ -305,26 +305,26 @@ class NewSdrDeviceController(SettingsFormController):
         self.device_id = str(uuid4())
 
     def get_breadcrumb(self) -> Breadcrumb:
-        return SdrDeviceBreadcrumb().append(BreadcrumbItem('新設備', "settings/sdr/newsdr"))
+        return SdrDeviceBreadcrumb().append(BreadcrumbItem('新裝置', "settings/sdr/newsdr"))
 
     def getSections(self):
         return [
             Section(
-                '新設備設置',
-                TextInput("name", '設備名稱', validator=RequiredValidator()),
+                '新裝置設定',
+                TextInput("name", '裝置名稱', validator=RequiredValidator()),
                 DropdownInput(
                     "type",
-                    '設備類型',
+                    '裝置類型',
                     [Option(sdr_type, name) for sdr_type, name in SdrDeviceDescription.getTypes().items()],
-                    infotext='注意：創建後將無法切換類型，因為每種類型可用的'
-                    + '選項各不相同。<br />注意：此下拉列表僅顯示已滿足'
-                    + '要求的設備類型。如果列表中缺少某種類型，請查看功能報告。',
+                    infotext='注意：建立後將無法切換類型，因為每種類型可用的'
+                    + '選項各不相同。<br />注意：此下拉清單僅顯示已滿足'
+                    + '要求的裝置類型。如果清單中缺少某種類型，請參閱功能報告。',
                 ),
             )
         ]
 
     def getTitle(self):
-        return '新設備'
+        return '新裝置'
 
     def getData(self):
         return self.data_layer
@@ -335,7 +335,7 @@ class NewSdrDeviceController(SettingsFormController):
         sdrs = config["sdrs"]
         # a uuid should be unique, so i'm not sure if there's a point in this check
         if self.device_id in sdrs:
-            raise ValueError('設備 {} 已存在！'.format(self.device_id))
+            raise ValueError('裝置 {} 已存在！'.format(self.device_id))
         sdrs[self.device_id] = self.data_layer
         config["sdrs"] = sdrs
         super().store()
@@ -387,13 +387,13 @@ class SdrProfileController(SdrFormControllerWithModal):
 
     def indexAction(self):
         if self.profile is None:
-            self.send_response('未找到配置方案', code=404)
+            self.send_response('未找到設定檔', code=404)
             return
         super().indexAction()
 
     def processFormData(self):
         if self.profile is None:
-            self.send_response('未找到配置方案', code=404)
+            self.send_response('未找到設定檔', code=404)
             return
         return super().processFormData()
 
@@ -409,11 +409,11 @@ class SdrProfileController(SdrFormControllerWithModal):
 
     def render_remove_button(self):
         return """
-            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">移除配置方案…</button>
+            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">移除設定檔…</button>
         """
 
     def getModalObjectType(self):
-        return '配置方案'
+        return '設定檔'
 
     def getModalConfirmUrl(self):
         return "{}settings/sdr/{}/deleteprofile/{}".format(
@@ -422,7 +422,7 @@ class SdrProfileController(SdrFormControllerWithModal):
 
     def deleteProfile(self):
         if self.profile_id is None:
-            return self.send_response('未找到配置方案', code=404)
+            return self.send_response('未找到設定檔', code=404)
         # Prevent multiple requests from messing things up
         with self.lock:
             del self.device["profiles"][self.profile_id]
@@ -437,7 +437,7 @@ class SdrProfileController(SdrFormControllerWithModal):
 
     def moveProfile(self, id: str, moveDown: bool):
         if id is None or id not in self.device["profiles"]:
-            return self.send_response('未找到配置方案', code=404)
+            return self.send_response('未找到設定檔', code=404)
         # Prevent multiple requests from messing things up
         with self.lock:
             ids = list(self.device["profiles"].keys())
@@ -474,7 +474,7 @@ class NewProfileController(SdrProfileController):
         return (
             SdrDeviceBreadcrumb()
             .append(BreadcrumbItem(self.device["name"], "settings/sdr/{}".format(self.device_id)))
-            .append(BreadcrumbItem('新配置方案', "settings/sdr/{}/newprofile".format(self.device_id)))
+            .append(BreadcrumbItem('新設定檔', "settings/sdr/{}/newprofile".format(self.device_id)))
         )
 
     def _get_profile(self):
@@ -486,7 +486,7 @@ class NewProfileController(SdrProfileController):
     def store(self):
         # a uuid should be unique, so i'm not sure if there's a point in this check
         if self.profile_id in self.device["profiles"]:
-            raise ValueError('配置方案 {} 已存在！'.format(self.profile_id))
+            raise ValueError('設定檔 {} 已存在！'.format(self.profile_id))
         self.device["profiles"][self.profile_id] = self.data_layer
         super().store()
 

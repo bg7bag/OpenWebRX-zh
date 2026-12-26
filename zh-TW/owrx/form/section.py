@@ -66,7 +66,7 @@ class OptionalSection(Section):
             <hr class="row" />
             <div class="form-group row">
                 <label class="col-form-label col-form-label-sm col-3">
-                    其他可選設置
+                    其他可選設定
                 </label>
                 <div class="add-group col-9 p-0">
                     <div class="add-group-select">
@@ -74,7 +74,7 @@ class OptionalSection(Section):
                             {options}
                         </select>
                     </div>
-                    <button type="button" class="btn btn-sm btn-success option-add-button">添加</button>
+                    <button type="button" class="btn btn-sm btn-success option-add-button">新增</button>
                 </div>
             </div>
         """.format(

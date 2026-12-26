@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-    <title>OpenWebRX+ 設置</title>
+    <title>OpenWebRX+ 設定</title>
     <link rel="shortcut icon" type="image/x-icon" href="static/favicon.ico" />
     <link rel="stylesheet" href="static/css/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="static/css/admin.css" />
@@ -12,14 +12,14 @@
 ${header}
 <div class="container">
     <div class="row">
-        <h1 class="col-12">設置</h1>
+        <h1 class="col-12">設定</h1>
     </div>
     <div class="row settings-grid">
         <div class="col-4">
-            <a class="btn btn-secondary" href="settings/general">通用設置</a>
+            <a class="btn btn-secondary" href="settings/general">通用設定</a>
         </div>
         <div class="col-4">
-            <a class="btn btn-secondary" href="settings/sdr">SDR 設備與配置方案</a>
+            <a class="btn btn-secondary" href="settings/sdr">SDR 裝置與設定檔</a>
         </div>
         <div class="col-4">
             <a class="btn btn-secondary" href="settings/bookmarks">書籤編輯器</a>
@@ -31,23 +31,23 @@ ${header}
             <a class="btn btn-secondary" href="settings/backgrounddecoding">後臺解碼</a>
         </div>
         <div class="col-4">
-            <a class="btn btn-secondary" href="settings/reporting">信號發現與上報</a>
+            <a class="btn btn-secondary" href="settings/reporting">訊號發現與上報</a>
         </div>
         <div class="col-4">
-            <a class="btn btn-secondary" href="settings/wifi">WiFi 設置</a>
+            <a class="btn btn-secondary" href="settings/wifi">WiFi 設定</a>
         </div>
         <div class="col-4">
             <a class="btn btn-secondary" href="features">功能報告</a>
         </div>
     </div>
     <div class="row">
-        <h1 class="col-12">客戶端</h1>
+        <h1 class="col-12">用戶端</h1>
     </div>
     <div class="row">
-        <input class="form-control form-control-sm" id="broadcast-text" placeholder="要廣播給所有客戶端的消息" type="text" />
+        <input class="form-control form-control-sm" id="broadcast-text" placeholder="要廣播給所有用戶端的消息" type="text" />
     </div>
     <div style="text-align:right;margin:10px 0 30px 0;">
-        <button type="button" class="btn btn-sm btn-danger" id="broadcast-send">發送</button>
+        <button type="button" class="btn btn-sm btn-danger" id="broadcast-send">傳送</button>
     </div>
     <div class="row client-list">
         ${clients}

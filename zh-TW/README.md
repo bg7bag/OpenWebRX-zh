@@ -1,9 +1,9 @@
 OpenWebRX+
 =========
 
-> **繁體中文漢化版**：本倉庫基於 OpenWebRX+ 1.2.134 漢化，界面文字譯為繁體中文（另附繁體中文轉換版，見 `../zh-TW/`），專業術語按業餘無線電圈通用譯法。漢化：BG7BAG。原作者與版權歸屬不變，協議仍為 GNU Affero GPL v3，詳見文末 Licensing 與 LICENSE.txt。
+> **繁體中文漢化版**：本倉庫基於 OpenWebRX+ 1.2.134 漢化，介面文字譯為繁體中文（另附簡體中文版，見 `../public-repo/zh-CN/`），專業術語按業餘無線電圈通用譯法。漢化：BG7BAG。原作者與版權歸屬不變，協議仍為 GNU Affero GPL v3，詳見文末 Licensing 與 LICENSE.txt。
 >
-> This is a Simplified Chinese localisation of OpenWebRX+ 1.2.134 by BG7BAG. Original authorship, copyright and the AGPL-3.0 licence are unchanged.
+> This is a Traditional Chinese localisation of OpenWebRX+ 1.2.134 by BG7BAG. Original authorship, copyright and the AGPL-3.0 licence are unchanged.
 
 This is the **improved version** of the OpenWebRX online SDR. The pre-built OpenWebRX+ packages are available from the [package repository](https://luarvique.github.io/ppa/). Pre-built disk images are available from the [Releases page](https://github.com/luarvique/openwebrx/releases). OpenWebRX+ [documentation](https://fms.komkon.org/OWRX/) draft is now available. News, support, and general discussion can be found in the [Telegram channel](https://t.me/openwebrx) and related [chat](https://t.me/openwebrx_chat). Features found in OpenWebRX+ that are not present in the original version:
 * AIS, SSTV, FAX, FLEX, POCSAG, HFDL, VDL2, ADSB, ACARS, ISM, RDS, SAM, SITOR-B, RTTY, and CW decoders.
